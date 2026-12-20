@@ -1,0 +1,148 @@
+import type { LearningTopic } from "@/types/content";
+import type { CompetencyMeta } from "@/types/simulation";
+
+export const LEARNING_TOPICS: LearningTopic[] = [
+  {
+    id: "tushum-va-foyda",
+    slug: "tushum-va-foyda",
+    title: "Tushum va foyda",
+    description: "Kassaga tushgan pul va biznesda qolgan sof natija o‘rtasidagi farq.",
+    keywords: ["tushum", "foyda", "revenue", "profit", "daromad"],
+  },
+  {
+    id: "tannarx",
+    slug: "tannarx",
+    title: "Tannarx",
+    description: "Mahsulot yoki xizmatni yaratish uchun ketadigan to‘g‘ridan-to‘g‘ri xarajatlar.",
+    keywords: ["tannarx", "xarajat", "cost", "material", "xomashyo"],
+  },
+  {
+    id: "foyda-marjasi",
+    slug: "foyda-marjasi",
+    title: "Foyda marjasi",
+    description: "Sotuv tushumining necha foizi xarajatlar chiqarilgandan keyin foyda bo‘lib qolishi.",
+    keywords: ["marja", "margin", "rentabellik", "foyda foizi"],
+  },
+  {
+    id: "ustama-narx",
+    slug: "ustama-narx",
+    title: "Ustama narx",
+    description: "Tannarx ustiga qo‘yiladigan foiz va uning marjadan farqi.",
+    keywords: ["ustama", "markup", "narx", "pricing"],
+  },
+  {
+    id: "zararsizlik-nuqtasi",
+    slug: "zararsizlik-nuqtasi",
+    title: "Zararsizlik nuqtasi",
+    description: "Biznes foydaga ham, zararga ham chiqmaydigan minimal savdo hajmi.",
+    keywords: ["zararsizlik", "break-even", "nolga chiqish", "minimal savdo"],
+  },
+  {
+    id: "pul-oqimi",
+    slug: "pul-oqimi",
+    title: "Pul oqimi",
+    description: "Kassaga kiruvchi va chiquvchi mablag‘larning vaqt bo‘yicha harakati.",
+    keywords: ["pul oqimi", "cash flow", "kassa", "likvidlik"],
+  },
+  {
+    id: "bozor-hajmi",
+    slug: "bozor-hajmi",
+    title: "Bozor hajmi",
+    description: "Ma’lum hudud yoki segmentdagi real va potensial talabni baholash.",
+    keywords: ["bozor", "talab", "hajm", "statistika", "aholi"],
+  },
+  {
+    id: "mijoz-segmenti",
+    slug: "mijoz-segmenti",
+    title: "Mijoz segmenti",
+    description: "Mahsulotni kim, qachon va nima sababdan sotib olishini aniqlash.",
+    keywords: ["mijoz", "segment", "auditoriya", "xaridor"],
+  },
+  {
+    id: "raqobatchilar",
+    slug: "raqobatchilar",
+    title: "Raqobatchilar",
+    description: "To‘g‘ridan-to‘g‘ri va bilvosita raqobatchilarni solishtirish hamda ustunlik topish.",
+    keywords: ["raqobat", "raqobatchi", "positioning", "farqlanish"],
+  },
+  {
+    id: "operatsion-jarayon",
+    slug: "operatsion-jarayon",
+    title: "Operatsion jarayon",
+    description: "Standartlashtirish, SOP va ishlab chiqarish quvvatini boshqarish.",
+    keywords: ["jarayon", "sop", "standart", "tizimlashtirish", "quvvat", "logistika"],
+  },
+  {
+    id: "xodimlarni-oqitish",
+    slug: "xodimlarni-oqitish",
+    title: "Xodimlarni o‘qitish",
+    description: "Yangi xodimlarni moslashtirish, ichki rivojlanish va sifat barqarorligi.",
+    keywords: ["xodim", "hr", "onboarding", "jamoa", "kadr"],
+  },
+  {
+    id: "risklarni-baholash",
+    slug: "risklarni-baholash",
+    title: "Risklarni baholash",
+    description: "Masshtablash, narx o‘zgarishi va qaror qabul qilishdagi noaniqliklarni boshqarish.",
+    keywords: ["risk", "xatar", "noaniqlik", "zaxira", "masshtablash"],
+  },
+];
+
+export const COMPETENCIES: CompetencyMeta[] = [
+  {
+    id: "moliyaviy_savodxonlik",
+    title: "Moliyaviy savodxonlik",
+    shortTitle: "Moliya",
+    description: "Tannarx, marja, zararsizlik nuqtasi va pul oqimini to‘g‘ri hisoblash.",
+    recommendedTopicIds: ["tannarx", "foyda-marjasi", "zararsizlik-nuqtasi", "pul-oqimi"],
+  },
+  {
+    id: "marketing",
+    title: "Marketing",
+    shortTitle: "Marketing",
+    description: "Mijoz segmentini tushunish, qiymat taklifi va narx strategiyasini tanlash.",
+    recommendedTopicIds: ["mijoz-segmenti", "ustama-narx", "raqobatchilar"],
+  },
+  {
+    id: "strategik_fikrlash",
+    title: "Strategik fikrlash",
+    shortTitle: "Strategiya",
+    description: "Qisqa muddatli foyda va uzoq muddatli barqarorlik o‘rtasidagi muvozanatni ko‘rish.",
+    recommendedTopicIds: ["risklarni-baholash", "operatsion-jarayon", "raqobatchilar"],
+  },
+  {
+    id: "risklarni_baholash",
+    title: "Risklarni baholash",
+    shortTitle: "Risk",
+    description: "Noaniqlik, yetishmayotgan ma’lumot va moliyaviy xatarlarni oldindan aniqlash.",
+    recommendedTopicIds: ["risklarni-baholash", "pul-oqimi", "zararsizlik-nuqtasi"],
+  },
+  {
+    id: "xodimlarni_boshqarish",
+    title: "Xodimlarni boshqarish",
+    shortTitle: "Xodimlar",
+    description: "Jamoani tizimli o‘qitish, moslashtirish va sifat barqarorligini ta’minlash.",
+    recommendedTopicIds: ["xodimlarni-oqitish", "operatsion-jarayon"],
+  },
+  {
+    id: "bozor_tahlili",
+    title: "Bozor tahlili",
+    shortTitle: "Bozor",
+    description: "Talab, xarid qobiliyati va raqobat muhitini kompleks baholash.",
+    recommendedTopicIds: ["bozor-hajmi", "mijoz-segmenti", "raqobatchilar"],
+  },
+  {
+    id: "malumotlar_bilan_ishlash",
+    title: "Ma’lumotlar bilan ishlash",
+    shortTitle: "Ma’lumotlar",
+    description: "Ochiq statistikani to‘g‘ri talqin qilish va yetishmayotgan dalillarni ko‘ra bilish.",
+    recommendedTopicIds: ["bozor-hajmi", "risklarni-baholash"],
+  },
+  {
+    id: "operatsion_boshqaruv",
+    title: "Operatsion boshqaruv",
+    shortTitle: "Operatsiyalar",
+    description: "Ishlab chiqarish quvvati, jarayon standartlari va «tor joy»larni hal qilish.",
+    recommendedTopicIds: ["operatsion-jarayon", "xodimlarni-oqitish", "tannarx"],
+  },
+];
