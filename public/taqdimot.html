@@ -3,166 +3,327 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IndexGuard UZ (NEGIZ) — Open Data Challenge 2026</title>
+  <title>INDEXGUARD — Open Data Challenge 2026</title>
   <style>
-    :root { --em:#15805D; --emd:#0D4E39; --mint:#E9F7F1; --slate:#0F172A; --bg:#F4F6F4; --txt:#18201D; --mut:#68756F; --brd:#E4E9E5; --red:#B91C1C; --redbg:#FEF2F2; --gold:#D9F99D; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:"Segoe UI",system-ui,sans-serif; background:#0B1120; height:100vh; overflow:hidden; }
-    .slide { position:absolute; inset:0; display:none; flex-direction:column; justify-content:space-between; padding:44px 64px 72px; background:var(--bg); border-top:6px solid var(--em); overflow-y:auto; }
-    .slide.active { display:flex; }
-    .slide.dark { background:var(--slate); color:#fff; border-top:0; border-left:10px solid var(--em); }
-    .badge { display:inline-block; background:var(--mint); color:var(--em); font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:6px 14px; border-radius:999px; margin-bottom:10px; }
-    .slide.dark .badge { background:var(--em); color:var(--gold); }
-    h1 { font-size:clamp(2.2rem,4.5vw,3.6rem); line-height:1.08; font-weight:800; }
-    h2 { font-size:clamp(1.5rem,2.6vw,2.2rem); line-height:1.15; font-weight:800; }
-    .sub { color:var(--mut); margin-top:6px; font-size:1rem; }
-    .slide.dark .sub { color:#CBD5E1; }
-    .hdr { border-bottom:1px solid var(--brd); padding-bottom:14px; margin-bottom:22px; display:flex; justify-content:space-between; }
-    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-    .grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
-    .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
-    .hero { display:grid; grid-template-columns:1.55fr 1fr; gap:36px; align-items:center; margin:auto 0; }
-    .card { background:#fff; border:1px solid var(--brd); border-radius:16px; padding:22px; }
-    .card.red { background:var(--redbg); border-top:5px solid var(--red); }
-    .card.mint { background:var(--mint); border-top:5px solid var(--em); }
-    .card.blue { background:#EFF6FF; border-top:5px solid #1D4ED8; }
-    .card p { color:var(--mut); font-size:.92rem; line-height:1.48; margin-top:8px; }
-    .panel { background:var(--emd); border:1.5px solid var(--em); border-radius:16px; padding:24px; display:grid; gap:12px; }
-    .mbox { background:#133D2E; border:1px solid var(--em); border-radius:12px; padding:12px 15px; }
-    .quote { margin-top:24px; background:#1E293B; border:1px solid #334155; border-radius:12px; padding:16px 20px; color:var(--gold); font-weight:700; line-height:1.4; }
-    table { width:100%; border-collapse:separate; border-spacing:0 8px; }
-    th { text-align:left; font-size:.85rem; padding:12px 16px; color:#fff; }
-    td { padding:12px 16px; font-size:.92rem; border-top:1px solid var(--brd); border-bottom:1px solid var(--brd); }
-    .f-row { display:grid; grid-template-columns:1fr 1.55fr; gap:16px; align-items:center; background:#fff; border:1px solid var(--brd); border-radius:12px; padding:12px 16px; margin-bottom:10px; }
-    .f-code { background:var(--slate); color:var(--gold); font-family:Consolas,monospace; font-size:.85rem; font-weight:700; padding:11px 14px; border-radius:8px; }
-    .crit { display:flex; gap:14px; align-items:center; background:#1E293B; border:1px solid #334155; border-radius:12px; padding:11px 15px; margin-bottom:9px; }
-    .cl { width:36px; height:36px; border-radius:8px; background:var(--em); color:var(--gold); display:flex; align-items:center; justify-content:center; font-weight:800; flex-shrink:0; }
-    .ftr { font-size:11px; color:var(--mut); display:flex; justify-content:space-between; border-top:1px solid var(--brd); padding-top:12px; }
-    .slide.dark .ftr { color:#94A3B8; border-top-color:#334155; }
-    .controls { position:fixed; bottom:16px; right:20px; z-index:50; display:flex; gap:8px; align-items:center; background:rgba(15,23,42,.92); color:#fff; padding:8px 12px; border-radius:999px; border:1px solid #334155; }
-    .controls button,.controls a { background:#1E293B; color:#fff; border:1px solid #475569; padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer; text-decoration:none; }
-    .controls a.cta { background:var(--em); color:var(--gold); border-color:var(--em); }
-    .progress { position:fixed; bottom:0; left:0; height:4px; background:var(--em); transition:width .25s ease; z-index:60; }
-    @media(max-width:900px){ .slide{padding:24px 18px 82px;} .hero,.grid-3,.grid-4,.grid-2,.f-row{grid-template-columns:1fr;} }
+    :root {
+      --navy: #0F1A38;
+      --navy-card: #192954;
+      --light: #F7F9FC;
+      --cobalt: #2D5BFF;
+      --cobalt-soft: #6E90FF;
+      --green: #10966B;
+      --green-bright: #10B981;
+      --red: #E5484D;
+      --red-bg: #FEF2F2;
+      --amber: #C48426;
+      --muted-dark: #94A3C4;
+      --muted-light: #52607A;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--navy);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 58px 80px 44px;
+      overflow-y: auto;
+    }
+    .slide.active { display: flex; }
+    .slide.dark { background: var(--navy); color: #fff; }
+    .slide.light { background: var(--light); color: var(--navy); }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cobalt-soft);
+      margin-bottom: 18px;
+    }
+    .slide.light .eyebrow { color: var(--cobalt); }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      align-items: center;
+      gap: 40px;
+      margin: auto 0;
+    }
+    .brand {
+      font-size: clamp(3rem, 6.2vw, 5.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+    h1 { font-size: clamp(2rem, 3.6vw, 3.2rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.8rem, 3.2vw, 2.9rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+    .sub-hero { font-size: clamp(1.4rem, 2.2vw, 2.1rem); font-weight: 700; line-height: 1.25; }
+    .blue { color: var(--cobalt); }
+    .slide.dark .blue { color: var(--cobalt-soft); }
+    .red { color: var(--red); }
+    .green { color: var(--green-bright); }
+    .caption { color: var(--muted-dark); font-size: 1rem; margin-top: 18px; }
+    .slide.light .caption { color: var(--muted-light); }
+    .venn-hero { position: relative; width: 390px; height: 360px; margin: 0 auto; }
+    .v-c {
+      position: absolute;
+      width: 225px; height: 225px;
+      border-radius: 50%;
+    }
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 30px; }
+    .cards-2 { display: grid; grid-template-columns: 1fr auto 1fr; gap: 22px; align-items: center; margin-top: 28px; }
+    .info-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; margin-top: 22px; }
+    .dcard {
+      background: var(--navy-card);
+      border-radius: 18px;
+      padding: 32px;
+    }
+    .dcard .big { font-size: clamp(2.4rem, 4vw, 3.8rem); font-weight: 800; line-height: 1.05; }
+    .dcard .lbl { color: var(--muted-dark); font-size: 1rem; margin-top: 12px; line-height: 1.4; }
+    .pills { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; color: var(--muted-dark); font-size: 1rem; }
+    .pill {
+      border: 1.5px solid var(--cobalt);
+      background: var(--navy-card);
+      color: #fff;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+    .gap-card {
+      border-radius: 18px;
+      padding: 34px 30px;
+    }
+    .gap-card.c-blue { background: var(--cobalt); color: #fff; }
+    .gap-card.c-red { background: var(--red-bg); border: 2px solid #E57377; color: var(--navy); }
+    .gap-card.c-green { background: var(--green); color: #fff; }
+    .gap-card h3 { font-size: 1.7rem; font-weight: 800; margin-bottom: 8px; }
+    .gap-card p { font-size: 1rem; opacity: 0.9; }
+    .flow-4 { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 14px; align-items: center; margin-top: 34px; }
+    .step {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 22px;
+      min-height: 170px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .step.final { background: var(--cobalt); color: #fff; border: 0; }
+    .step .n { font-size: 1.5rem; font-weight: 800; color: var(--cobalt); margin-bottom: 8px; }
+    .step.final .n { color: #fff; }
+    .step h4 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
+    .step p { font-size: 0.88rem; color: var(--muted-light); line-height: 1.35; }
+    .step.final p { color: #DBE6FF; }
+    .arr { color: var(--cobalt); font-size: 1.5rem; font-weight: 800; }
+    .slide.dark .arr { color: var(--cobalt-soft); font-size: 2.2rem; }
+    .venn-grid { display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 50px; align-items: center; margin-top: 16px; }
+    .venn-sm { position: relative; width: 340px; height: 325px; margin: 0 auto; }
+    .venn-sm .v-c { width: 195px; height: 195px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; color: var(--navy); }
+    .legend { display: grid; gap: 22px; }
+    .leg-item { display: flex; gap: 16px; align-items: flex-start; }
+    .dot { width: 16px; height: 16px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+    .leg-item h4 { font-size: 1.25rem; font-weight: 800; }
+    .leg-item p { font-size: 0.95rem; color: var(--muted-light); margin-top: 2px; }
+    .eq-bar {
+      background: var(--cobalt); color: #fff; border-radius: 16px;
+      padding: 18px 24px; font-size: 1.18rem; font-weight: 800; margin-top: 10px;
+    }
+    .foot {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+      padding-top: 16px;
+    }
+    .foot .fl { color: var(--cobalt-soft); }
+    .slide.light .foot .fl { color: var(--cobalt); }
+    .foot .fr { color: var(--muted-dark); }
+    .slide.light .foot .fr { color: var(--muted-light); }
+    .nav {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 8px; align-items: center; z-index: 50;
+      background: rgba(15, 26, 56, 0.85); border: 1px solid #283E7A;
+      padding: 6px 12px; border-radius: 999px; backdrop-filter: blur(8px);
+    }
+    .nav button, .nav a {
+      background: transparent; color: #fff; border: 0;
+      padding: 5px 11px; border-radius: 999px; font-size: 12px;
+      font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .nav button:hover { background: var(--navy-card); }
+    .nav a.demo { background: var(--cobalt); }
+    @media (max-width: 900px) {
+      .slide { padding: 30px 22px 72px; }
+      .hero, .cards-3, .cards-2, .info-2, .flow-4, .venn-grid { grid-template-columns: 1fr; }
+      .arr { display: none; }
+      .venn-hero, .venn-sm { transform: scale(0.8); }
+    }
   </style>
 </head>
 <body>
+  <!-- 1: Hero -->
   <section class="slide dark active">
     <div class="hero">
       <div>
-        <span class="badge">Open Data Challenge 2026 • Biznes Sektori</span>
-        <h1>IndexGuard UZ<br/>(NEGIZ Open Data)</h1>
-        <p class="sub" style="font-size:1.2rem; margin-top:16px; line-height:1.45;">So‘mdagi B2B shartnomalar marjasini <strong>cbu.uz arxiv/jonli kurslari</strong> va <strong>siat.stat.uz INI</strong> orqali himoyalovchi hamda <strong>HMAC-SHA256 imzoli dalolatnoma</strong> yaratuvchi tizim.</p>
-        <div class="quote">ChatGPT dalolatnoma matni yozadi — biz esa kriptografik tasdiqlanadigan va soxtalashtirib bo‘lmaydigan /verify havola beramiz.</div>
+        <div class="eyebrow">Open Data Challenge 2026 · Biznes Sektori</div>
+        <div class="brand">INDEXGUARD</div>
+        <div class="sub-hero">Shartnomangizni shunchaki tuzmang.<br /><span class="blue">Himoyalang.</span></div>
+        <p class="caption">Jonli cbu.uz kursi. Rasmiy stat.uz INI. Kriptografik isbot.</p>
       </div>
-      <div class="panel">
-        <div style="font-size:.78rem; font-weight:800; color:var(--gold);">JONLI OCHIQ MA’LUMOTLAR</div>
-        <div class="mbox"><strong>cbu.uz Arxiv API</strong><div style="font-size:.78rem;color:#A7F3D0">Shartnoma sanasidagi rasmiy kurs</div></div>
-        <div class="mbox"><strong>cbu.uz Jonli API</strong><div style="font-size:.78rem;color:#A7F3D0">USD, CNY, EUR, TRY, RUB</div></div>
-        <div class="mbox"><strong>siat.stat.uz INI</strong><div style="font-size:.78rem;color:#A7F3D0">9.8% / yil rasmiy inflyatsiya</div></div>
-        <div class="mbox"><strong>HMAC-SHA256</strong><div style="font-size:.78rem;color:#A7F3D0">Tamper-proof /verify portali</div></div>
+      <div class="venn-hero">
+        <div class="v-c" style="top:0; left:0; background:rgba(45,91,255,0.82)"></div>
+        <div class="v-c" style="top:0; right:0; background:rgba(196,132,38,0.74)"></div>
+        <div class="v-c" style="bottom:0; left:82px; background:rgba(16,150,107,0.78)"></div>
       </div>
     </div>
-    <div class="ftr"><span>Open Data Challenge 2026 — Toshkent</span><span>← / → • F (to‘liq ekran)</span></div>
+    <div></div>
   </section>
 
-  <section class="slide">
-    <div><div class="hdr"><div><span class="badge">1. Muammo</span><h2>So‘mdagi shartnomalar valyuta va inflyatsiyada yeyiladi</h2><p class="sub">Ichki B2B shartnoma so‘mda, lekin tannarx import valyutasiga bog‘langan</p></div><strong>02 / 08</strong></div>
-    <div class="grid-3">
-      <div class="card red"><h3 style="color:var(--red);font-size:1.5rem">1 mlrd so‘m</h3><h3>Shartnoma faqat so‘mda</h3><p>6–18 oylik yetkazib berish va qurilish shartnomalari kurs riskiga ochiq qoladi.</p></div>
-      <div class="card blue"><h3 style="color:#1D4ED8;font-size:1.5rem">60–70%</h3><h3>Import tannarx ulushi</h3><p>CNY/USD/EUR +5–10% o‘ssa, 18% lik foyda tezda 0% ga tushishi mumkin.</p></div>
-      <div class="card mint"><h3 style="color:var(--em);font-size:1.5rem">Ishonchsizlik</h3><h3>Kontragent rad etadi</h3><p>Excel hisobga ishonishmaydi — davlat API ga bog‘langan imzoli hujjat yo‘q.</p></div>
-    </div></div>
-    <div class="ftr"><span>IndexGuard UZ</span><span>cbu.uz • siat.stat.uz • data.egov.uz</span></div>
-  </section>
-
-  <section class="slide">
-    <div><div class="hdr"><div><span class="badge">2. AI Wrapper Emas</span><h2>ChatGPT / Claude nega bunga yetarli emas?</h2><p class="sub">Buxgalteriya AI javobiga emas — kriptografik isbotga ishonadi</p></div><strong>03 / 08</strong></div>
-    <table>
-      <thead><tr><th style="background:var(--slate);border-radius:8px 0 0 8px">TALAB</th><th style="background:#7F1D1D">GIGANT AI</th><th style="background:var(--em);color:var(--gold);border-radius:0 8px 8px 0">INDEXGUARD UZ</th></tr></thead>
-      <tbody>
-        <tr><td style="background:#fff;font-weight:700">Arxiv + Jonli API</td><td style="background:var(--redbg);color:var(--red)">✗ Taxminiy kursni o‘ylab topadi</td><td style="background:var(--mint);color:var(--emd);font-weight:700">✓ cbu.uz /all/YYYY-MM-DD/ jonli oladi</td></tr>
-        <tr><td style="background:#fff;font-weight:700">Kriptografik isbot</td><td style="background:var(--redbg);color:var(--red)">✗ Matnni tahrirlash mumkin</td><td style="background:var(--mint);color:var(--emd);font-weight:700">✓ HMAC-SHA256 + timingSafeEqual</td></tr>
-        <tr><td style="background:#fff;font-weight:700">Mustaqil tekshirish</td><td style="background:var(--redbg);color:var(--red)">✗ Portal yo‘q</td><td style="background:var(--mint);color:var(--emd);font-weight:700">✓ /verify?d=&s= (1 harf o‘zgarsa BLOK)</td></tr>
-        <tr><td style="background:#fff;font-weight:700">Deterministik hisob</td><td style="background:var(--redbg);color:var(--red)">✗ Formulalarda xato qiladi</td><td style="background:var(--mint);color:var(--emd);font-weight:700">✓ Serverda Zod v4 + aniq matematika</td></tr>
-      </tbody>
-    </table></div>
-    <div class="ftr"><span>IndexGuard UZ</span><span>cbu.uz • siat.stat.uz • data.egov.uz</span></div>
-  </section>
-
-  <section class="slide">
-    <div><div class="hdr"><div><span class="badge">3. Arxitektura</span><h2>Ochiq ma’lumotlardan imzolangan /verify hujjatgacha</h2><p class="sub">Zero-database, stateless HMAC-SHA256</p></div><strong>04 / 08</strong></div>
-    <div class="grid-3">
-      <div class="card"><h3>① Ochiq Ma’lumotlar</h3><p><strong>cbu.uz Arxiv & Jonli API</strong> (USD, CNY, EUR, TRY, RUB) + <strong>siat.stat.uz INI (9.8%)</strong>.</p></div>
-      <div class="card" style="background:var(--slate);color:#fff"><h3 style="color:var(--gold)">② Server Engine</h3><p style="color:#CBD5E1"><code>/api/opendata/cbu</code><br/><code>/api/annex/sign</code> (HMAC-SHA256)<br/><code>/api/annex/verify</code> (timingSafeEqual)</p></div>
-      <div class="card mint"><h3>③ Natija & Ishonch</h3><p><strong>/indeksatsiya</strong> grafik & PDF dalolatnoma + <strong>/verify</strong> tamper-proof tekshiruv portali.</p></div>
-    </div></div>
-    <div class="ftr"><span>IndexGuard UZ</span><span>cbu.uz • siat.stat.uz • data.egov.uz</span></div>
-  </section>
-
-  <section class="slide">
-    <div><div class="hdr"><div><span class="badge">4. Formulalar</span><h2>100% ochiq va tekshiriladigan hisob-kitob</h2><p class="sub">Gallyutsinatsiyasiz deterministik model</p></div><strong>05 / 08</strong></div>
-    <div class="f-row"><strong>1. Valyuta o‘zgarishi</strong><div class="f-code">fxChange = ((currentRate − startRate) / startRate) × 100</div></div>
-    <div class="f-row"><strong>2. Davr inflyatsiyasi</strong><div class="f-code">cpiPeriod = annualCpi (9.8%) × (monthsElapsed / 12)</div></div>
-    <div class="f-row"><strong>3. Vaznli tannarx o‘sishi</strong><div class="f-code">costInc = fxShare × fxChange + cpiShare × cpiPeriod</div></div>
-    <div class="f-row"><strong>4. Yangi shartnoma summasi</strong><div class="f-code">newAmount = ceil((newCost / (1 − baseMargin)) / 1000) × 1000</div></div>
-    <div class="f-row"><strong>5. HMAC-SHA256 Imzo</strong><div class="f-code">sig = HMAC_SHA256(secret, base64url(payload)).slice(0, 32)</div></div></div>
-    <div class="ftr"><span>IndexGuard UZ</span><span>cbu.uz • siat.stat.uz • data.egov.uz</span></div>
-  </section>
-
-  <section class="slide">
-    <div><div class="hdr"><div><span class="badge">5. Jonli Demo</span><h2>3 daqiqada “Soxtalashtirish testi”</h2><p class="sub">/indeksatsiya → /verify?d=...&s=...</p></div><strong>06 / 08</strong></div>
-    <div class="grid-4">
-      <div class="card"><h3>01. Preset</h3><p>Xitoydan import (CNY, 1 mlrd, 12 oy) ni 1 bosishda yuklaymiz.</p></div>
-      <div class="card"><h3>02. CBU Arxiv</h3><p>Tuzilgan sana va bugungi CBU kurslari + marja yemirilishi chiqadi.</p></div>
-      <div class="card"><h3>03. Imzolash</h3><p>HMAC-SHA256 imzoli Qo‘shimcha kelishuv va /verify havola yaratiladi.</p></div>
-      <div class="card red"><h3>04. Tamper Test</h3><p>URL dagi 1 ta belgini o‘zgartiramiz — QIZIL soxtalashtirish ogohlantirishi!</p></div>
-    </div></div>
-    <div class="ftr"><span>IndexGuard UZ</span><span>cbu.uz • siat.stat.uz • data.egov.uz</span></div>
-  </section>
-
-  <section class="slide">
-    <div><div class="hdr"><div><span class="badge">6. Biznes Model</span><h2>B2B SaaS — ertagayoq ishga tushirishga tayyor</h2><p class="sub">Stateless arxitektura — minimal server xarajati</p></div><strong>07 / 08</strong></div>
-    <div class="grid-3">
-      <div class="card"><h3>BEPUL (Start)</h3><h3 style="color:var(--em)">0 so‘m / oy</h3><p>Oyiga 3 ta shartnoma auditi va ochiq /verify tekshiruv.</p></div>
-      <div class="card mint"><h3>PRO (Import / B2B)</h3><h3 style="color:var(--em)">199 000 so‘m / oy</h3><p>Cheksiz HMAC-SHA256 dalolatnoma, PDF arxiv va kurs alertlari.</p></div>
-      <div class="card" style="background:var(--slate);color:#fff"><h3 style="color:var(--gold)">ENTERPRISE API</h3><h3>690 000 so‘m / oy</h3><p style="color:#CBD5E1">1C / Didox / ERP webhook integratsiyasi.</p></div>
-    </div></div>
-    <div class="ftr"><span>IndexGuard UZ</span><span>cbu.uz • siat.stat.uz • data.egov.uz</span></div>
-  </section>
-
+  <!-- 2: Problem -->
   <section class="slide dark">
-    <div class="hero">
-      <div>
-        <span class="badge">5 ta mezon</span>
-        <h2>Ishonch endi so‘zda emas —<br/>CBU va HMAC-SHA256 bilan isbotlangan.</h2>
-        <div style="margin-top:18px">
-          <div class="crit"><div class="cl">A</div><div><strong>Loyiha mukammalligi</strong> — B2B shartnoma marjasi himoyasi</div></div>
-          <div class="crit"><div class="cl">B</div><div><strong>Realizatsiya sifati</strong> — Jonli API, grafik, PDF va /verify</div></div>
-          <div class="crit"><div class="cl">C</div><div><strong>Texnik mukammalligi</strong> — Next.js 16, TS strict, Zod v4, HMAC</div></div>
-          <div class="crit"><div class="cl">D</div><div><strong>Originallik</strong> — Kriptografik verifikatsiyali dalolatnoma</div></div>
-          <div class="crit"><div class="cl">E</div><div><strong>Hamroh materiallar</strong> — Jonli URL, web slayd va PPTX</div></div>
+    <div style="margin:auto 0;">
+      <div class="eyebrow">01 · Muammo</div>
+      <h2>Tasavvur qiling.</h2>
+      <div class="cards-3">
+        <div class="dcard"><div class="big">1 mlrd</div><div class="lbl">so‘mlik B2B shartnoma<br/>(to‘lov faqat so‘mda)</div></div>
+        <div class="dcard"><div class="big">60%</div><div class="lbl">tannarx CNY / USD da<br/>(importga bog‘langan)</div></div>
+        <div class="dcard"><div class="big">0 ta</div><div class="lbl">kontragent ishonadigan<br/>rasmiy indeksatsiya hujjati</div></div>
+      </div>
+      <div class="pills">
+        <span>Odatda:</span>
+        <span class="pill">Excel</span>
+        <span class="pill">Telegram</span>
+        <span class="pill">Og‘zaki</span>
+        <span class="pill">AI Chat</span>
+      </div>
+      <h2 style="margin-top:34px;">Hisob — juda ko‘p. <span class="red">Ishonch — yo‘q.</span></h2>
+    </div>
+    <div class="foot"><span class="fl">INDEXGUARD</span><span class="fr">2</span></div>
+  </section>
+
+  <!-- 3: Gap -->
+  <section class="slide light">
+    <div style="margin:auto 0;">
+      <div class="eyebrow">01 · Muammo</div>
+      <p style="font-size:1.65rem; color:var(--muted-light); margin-bottom:6px;">Muammo AI yo‘qligida emas.</p>
+      <h2>AI javobini <span class="blue">isbotlab</span> bo‘lmasligida.</h2>
+      <div class="cards-3">
+        <div class="gap-card c-blue"><h3>ChatGPT / AI</h3><p>Matn yozadi, tahrirlanadi</p></div>
+        <div class="gap-card c-red"><h3>Bo‘shliq</h3><p>Kontragent ishonmaydi</p></div>
+        <div class="gap-card c-green"><h3>IndexGuard</h3><p>cbu.uz + HMAC-SHA256</p></div>
+      </div>
+      <p style="font-size:1.35rem; font-weight:800; margin-top:36px;">Kontragent so‘zga emas — kriptografik tasdiqlangan raqamga ishonadi.</p>
+    </div>
+    <div class="foot"><span class="fl">INDEXGUARD</span><span class="fr">3</span></div>
+  </section>
+
+  <!-- 4: Math Shock -->
+  <section class="slide dark">
+    <div style="margin:auto 0;">
+      <div class="eyebrow">02 · Yechim · Jonli Hisob</div>
+      <h2>Valyuta va INI o‘sdi — marja yarmiga qisqardi.</h2>
+      <div class="cards-2">
+        <div class="dcard"><div class="big green">+180 mln</div><div class="lbl">Boshlang‘ich foyda · 18% marja</div></div>
+        <div class="arr">→</div>
+        <div class="dcard"><div class="big red">+72 mln</div><div class="lbl">Real qolgan foyda · cbu.uz + stat.uz</div></div>
+      </div>
+      <div class="info-2">
+        <div class="dcard" style="padding:24px 30px;"><div class="lbl" style="margin:0 0 6px">Rasmiy valyuta manbasi</div><strong style="font-size:1.4rem;">cbu.uz Arxiv → Jonli API</strong></div>
+        <div class="dcard" style="padding:24px 30px;"><div class="lbl" style="margin:0 0 6px">Rasmiy inflyatsiya indeksi</div><strong style="font-size:1.4rem;">siat.stat.uz yillik INI: 9.8%</strong></div>
+      </div>
+      <p class="caption" style="font-size:0.85rem;">1 mlrd so‘mlik shartnoma misoli (60% CNY / 40% UZS). Aniq kurslar jonli API’dan olinadi.</p>
+    </div>
+    <div class="foot"><span class="fl">INDEXGUARD</span><span class="fr">4</span></div>
+  </section>
+
+  <!-- 5: 4-Step Flow -->
+  <section class="slide light">
+    <div style="margin:auto 0;">
+      <div class="eyebrow">02 · Yechim</div>
+      <h1>Ochiq ma’lumotdan — <span class="blue">isbotga.</span><br />Isbotdan — <span class="blue">kelishuvga.</span></h1>
+      <p class="caption">IndexGuard UZ — B2B shartnomalar uchun verifikatsiya qalqoni.</p>
+      <div class="flow-4">
+        <div class="step"><div class="n">1</div><h4>Shartnoma</h4><p>Summa, sana, marja kiritiladi</p></div>
+        <div class="arr">→</div>
+        <div class="step"><div class="n">2</div><h4>cbu.uz + stat.uz</h4><p>Arxiv va jonli kurs avtomatik olinadi</p></div>
+        <div class="arr">→</div>
+        <div class="step"><div class="n">3</div><h4>HMAC-SHA256</h4><p>Natija kriptografik imzolanadi</p></div>
+        <div class="arr">→</div>
+        <div class="step final"><div class="n">4</div><h4>/verify</h4><p>1 harf o‘zgarsa soxtalik fosh!</p></div>
+      </div>
+    </div>
+    <div class="foot"><span class="fl">INDEXGUARD</span><span class="fr">5</span></div>
+  </section>
+
+  <!-- 6: 3-Element Venn -->
+  <section class="slide light">
+    <div style="margin:auto 0;">
+      <div class="eyebrow">03 · Arxitektura</div>
+      <h2>Uch element — bitta qalqon.</h2>
+      <div class="venn-grid">
+        <div class="venn-sm">
+          <div class="v-c" style="top:0; left:0; background:rgba(45,91,255,0.32); padding-right:34px; padding-bottom:28px;">cbu.uz</div>
+          <div class="v-c" style="top:0; right:0; background:rgba(196,132,38,0.34); padding-left:34px; padding-bottom:28px;">stat.uz</div>
+          <div class="v-c" style="bottom:0; left:72px; background:rgba(16,150,107,0.32); padding-top:46px;">HMAC</div>
+          <div style="position:absolute; top:146px; left:0; right:0; text-align:center; font-weight:800; color:var(--navy); font-size:0.95rem;">IndexGuard</div>
+        </div>
+        <div class="legend">
+          <div class="leg-item"><span class="dot" style="background:var(--cobalt)"></span><div><h4>Jonli va Arxiv CBU API</h4><p>USD, CNY, EUR, TRY, RUB — /json/all/YYYY-MM-DD/</p></div></div>
+          <div class="leg-item"><span class="dot" style="background:var(--amber)"></span><div><h4>Rasmiy Stat.uz INI (9.8%)</h4><p>siat.stat.uz va data.egov.uz inflyatsiya indeksi</p></div></div>
+          <div class="leg-item"><span class="dot" style="background:var(--green)"></span><div><h4>Tamper-proof /verify portali</h4><p>Node crypto HMAC-SHA256 + timingSafeEqual</p></div></div>
+          <div class="eq-bar">= Soxtalashtirib bo‘lmaydigan B2B dalolatnoma</div>
         </div>
       </div>
-      <div class="panel">
-        <div style="font-size:.8rem;font-weight:800;color:var(--gold)">JONLI SAHIFALAR</div>
-        <a href="/indeksatsiya" style="display:block;text-align:center;background:var(--em);color:var(--gold);padding:14px;border-radius:12px;font-weight:800;text-decoration:none">Indeksatsiya Qalqon →</a>
-        <a href="/verify" style="display:block;text-align:center;background:#133D2E;color:#fff;padding:12px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--em)">Verifikatsiya (/verify) →</a>
-      </div>
     </div>
-    <div class="ftr"><span>Rahmat!</span><span>Open Data Challenge 2026 — Toshkent</span></div>
+    <div class="foot"><span class="fl">INDEXGUARD</span><span class="fr">6</span></div>
   </section>
 
-  <div class="controls">
-    <button id="prev">←</button><span id="ctr" style="font-size:12px;font-weight:700;min-width:44px;text-align:center">1 / 8</span><button id="next">→</button><button id="fs">⛶</button><a class="cta" href="/indeksatsiya">Demo</a>
+  <!-- 7: Vision / Closing -->
+  <section class="slide dark">
+    <div style="margin:auto 0;">
+      <div class="eyebrow">Vision · Jonli Demo</div>
+      <h1>Narxni oshirishdan oldin — <span class="blue">isbotlang.</span></h1>
+      <p class="caption">O‘zbekiston B2B shartnomalari uchun ochiq ma’lumotlarga tayangan ishonch standarti.</p>
+      <div class="cards-3" style="margin-top:36px;">
+        <div class="dcard"><div class="lbl" style="margin:0 0 8px">Excel’da</div><div class="big" style="font-size:1.9rem;">Taxmin qilasiz</div></div>
+        <div class="dcard"><div class="lbl" style="margin:0 0 8px">AI’dan</div><div class="big" style="font-size:1.9rem;">So‘raysiz</div></div>
+        <div class="dcard" style="background:var(--cobalt)"><div class="lbl" style="margin:0 0 8px; color:#DBE6FF">IndexGuard’da</div><div class="big" style="font-size:2.1rem;">Isbotlaysiz</div></div>
+      </div>
+      <p class="caption" style="margin-top:36px;">E’tiboringiz uchun rahmat! &nbsp;·&nbsp; <a href="/indeksatsiya" style="color:var(--cobalt-soft); font-weight:700; text-decoration:none;">Jonli demoni ochish →</a></p>
+    </div>
+    <div class="foot"><span class="fl">INDEXGUARD</span><span class="fr">7</span></div>
+  </section>
+
+  <div class="nav">
+    <button id="prev">←</button>
+    <span id="ctr" style="color:#fff; font-size:12px; font-weight:700; min-width:36px; text-align:center;">1 / 7</span>
+    <button id="next">→</button>
+    <button id="fs" title="Fullscreen">⛶</button>
+    <a class="demo" href="/indeksatsiya">Demo</a>
   </div>
-  <div class="progress" id="prog"></div>
+
   <script>
-    const sl=[...document.querySelectorAll('.slide')]; let i=0;
-    const go=(n)=>{i=Math.max(0,Math.min(sl.length-1,n));sl.forEach((s,k)=>s.classList.toggle('active',k===i));ctr.textContent=`${i+1} / ${sl.length}`;prog.style.width=`${((i+1)/sl.length)*100}%`;};
-    prev.onclick=()=>go(i-1); next.onclick=()=>go(i+1);
-    fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
-    window.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(i+1);if(e.key==='ArrowLeft')go(i-1);if(e.key.toLowerCase()==='f')fs.click();});
+    const slides = [...document.querySelectorAll('.slide')];
+    let i = 0;
+    const go = (n) => {
+      i = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, k) => s.classList.toggle('active', k === i));
+      document.getElementById('ctr').textContent = `${i + 1} / ${slides.length}`;
+    };
+    document.getElementById('prev').onclick = () => go(i - 1);
+    document.getElementById('next').onclick = () => go(i + 1);
+    document.getElementById('fs').onclick = () =>
+      document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') go(i + 1);
+      if (e.key === 'ArrowLeft') go(i - 1);
+      if (e.key.toLowerCase() === 'f') document.getElementById('fs').click();
+    });
     go(0);
   </script>
 </body>
