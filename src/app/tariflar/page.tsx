@@ -48,7 +48,7 @@ const PLANS = [
   },
 ];
 
-const CURL_SIGN = `curl -X POST https://indexguard.vercel.app/api/annex/sign \\
+const CURL_SIGN = `curl -X POST https://index-guard-delta.vercel.app/api/annex/sign \\
   -H "Content-Type: application/json" \\
   -d '{
     "contractNumber": "SH-2025/402",

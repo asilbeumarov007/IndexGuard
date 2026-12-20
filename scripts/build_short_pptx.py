@@ -354,7 +354,7 @@ text_box(
     s7, 0.85, 5.45, 11.5, 0.45,
     [
         ("E’tiboringiz uchun rahmat!   ·   ", 14.5, TEXT_MUTED_DARK, False),
-        ("https://4f42e2cb3d0c05.app.lhr.life/indeksatsiya", 14.5, COBALT_SOFT, True),
+        ("https://index-guard-delta.vercel.app/indeksatsiya", 14.5, COBALT_SOFT, True),
     ],
 )
 footer(s7, 7, dark=True)
