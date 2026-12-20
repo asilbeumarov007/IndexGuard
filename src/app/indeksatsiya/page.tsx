@@ -13,8 +13,10 @@ import {
   Printer,
   RefreshCw,
   Scale,
+  Send,
   ShieldAlert,
   ShieldCheck,
+  Sparkles,
   TrendingDown,
   TrendingUp,
 } from "lucide-react";
@@ -160,6 +162,30 @@ function IndeksatsiyaContent() {
   const [signedAnnex, setSignedAnnex] = useState<SignedAnnexResponse | null>(null);
   const [copied, setCopied] = useState(false);
   const [copiedClause, setCopiedClause] = useState(false);
+
+  // Hybrid AI states (zero hallucinations on math!)
+  const [rawContractText, setRawContractText] = useState("");
+  const [analyzingAi, setAnalyzingAi] = useState(false);
+  const [aiAuditResult, setAiAuditResult] = useState<{
+    mode: "GEMINI_LIVE" | "DETERMINISTIC_FALLBACK";
+    riskAudit: { title: string; status: "HIGH" | "MEDIUM" | "OK"; detail: string }[];
+    note?: string;
+  } | null>(null);
+  const [aiError, setAiError] = useState<string | null>(null);
+  const [letterLoading, setLetterLoading] = useState(false);
+  const [letterResult, setLetterResult] = useState<{
+    mode: "GEMINI_LIVE" | "DETERMINISTIC_FALLBACK";
+    language: "uz" | "ru";
+    letter: string;
+    note?: string;
+  } | null>(null);
+  const [copiedLetter, setCopiedLetter] = useState(false);
+  const [tgSending, setTgSending] = useState(false);
+  const [tgStatus, setTgStatus] = useState<{
+    sent: boolean;
+    message: string;
+    needsStart?: boolean;
+  } | null>(null);
 
   // Auto-load contract from portfolio if ?contractId=... is passed
   useEffect(() => {
@@ -361,6 +387,139 @@ function IndeksatsiyaContent() {
     setTimeout(() => setCopiedClause(false), 2000);
   };
 
+  const SAMPLE_CONTRACT_TEXT = `Shartnoma № SH-2025/778, tuzilgan sana: 15.11.2025.
+Yetkazib beruvchi va xaridor «Orion Build Group» MChJ (STIR: 306781234) o‘rtasida 850 mln so‘m miqdorida qurilish materiallari yetkazib berish to‘g‘risida.
+Tovar tannarxining 65% import CNY valyutasiga bog‘langan. Hisob-kitoblar faqat so‘mda amalga oshiriladi.`;
+
+  const handleAnalyzeContractAi = async () => {
+    if (rawContractText.trim().length < 15) {
+      setAiError("Tahlil uchun kamida 15 ta belgidan iborat shartnoma matnini kiriting.");
+      return;
+    }
+    setAnalyzingAi(true);
+    setAiError(null);
+    try {
+      const res = await fetch("/api/ai/analyze-contract", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ rawText: rawContractText }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setAiError(json.error || "Tahlil qilishda xatolik");
+        return;
+      }
+      const ex = json.extracted ?? {};
+      if (ex.contractNumber) setContractNumber(ex.contractNumber);
+      if (ex.counterpartyName) setCounterpartyName(ex.counterpartyName);
+      if (ex.counterpartyStir) setCounterpartyStir(ex.counterpartyStir);
+      if (ex.contractAmountUzs) setContractAmountUzs(ex.contractAmountUzs);
+      if (ex.startDate) setStartDate(ex.startDate);
+      if (ex.currency) setCurrency(ex.currency);
+      if (typeof ex.fxSharePct === "number") {
+        setFxSharePct(ex.fxSharePct);
+        setLocalCpiSharePct(100 - ex.fxSharePct);
+      }
+      setAiAuditResult({
+        mode: json.mode,
+        riskAudit: json.riskAudit ?? [],
+        note: json.note,
+      });
+    } catch {
+      setAiError("Server bilan bog‘lanib bo‘lmadi");
+    } finally {
+      setAnalyzingAi(false);
+    }
+  };
+
+  const handleGenerateLetter = async (language: "uz" | "ru") => {
+    if (!signedAnnex || typeof window === "undefined") return;
+    setLetterLoading(true);
+    try {
+      const verifyUrl = `${window.location.origin}${signedAnnex.verifyPath}`;
+      const res = await fetch("/api/ai/negotiation-letter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          documentId: signedAnnex.documentId,
+          contractNumber: signedAnnex.payload.cn,
+          counterpartyName: signedAnnex.payload.cp,
+          currency: signedAnnex.payload.cur,
+          startDate: signedAnnex.payload.sd,
+          startRate: signedAnnex.payload.sr,
+          currentRate: signedAnnex.payload.cr,
+          annualCpiPct: signedAnnex.payload.cpi,
+          oldAmountUzs: signedAnnex.payload.oa,
+          newAmountUzs: signedAnnex.payload.na,
+          deltaUzs: signedAnnex.payload.dlt,
+          deltaPct: signedAnnex.payload.pct,
+          verifyUrl,
+          language,
+        }),
+      });
+      const json = await res.json();
+      if (res.ok && json.letter) {
+        setLetterResult({
+          mode: json.mode,
+          language,
+          letter: json.letter,
+          note: json.note,
+        });
+      }
+    } finally {
+      setLetterLoading(false);
+    }
+  };
+
+  const handleCopyLetter = async () => {
+    if (!letterResult) return;
+    await navigator.clipboard.writeText(letterResult.letter);
+    setCopiedLetter(true);
+    setTimeout(() => setCopiedLetter(false), 2000);
+  };
+
+  const handleSendAnnexToTelegram = async () => {
+    if (!signedAnnex || typeof window === "undefined") return;
+    setTgSending(true);
+    setTgStatus(null);
+    try {
+      const verifyUrl = `${window.location.origin}${signedAnnex.verifyPath}`;
+      const res = await fetch("/api/telegram/alert", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: `Indeksatsiya dalolatnomasi — ${signedAnnex.documentId}`,
+          lines: [
+            `Shartnoma: ${signedAnnex.payload.cn} (${signedAnnex.payload.cp})`,
+            `Valyuta (${signedAnnex.payload.cur}): ${signedAnnex.payload.sr.toLocaleString("ru-RU")} → ${signedAnnex.payload.cr.toLocaleString("ru-RU")} so‘m`,
+            `stat.uz yillik INI: ${signedAnnex.payload.cpi}%`,
+            `Asl summa: ${fmtUzs(signedAnnex.payload.oa)}`,
+            `Indeksatsiya: +${fmtUzs(signedAnnex.payload.dlt)} (+${signedAnnex.payload.pct}%)`,
+            `Yangi summa: ${fmtUzs(signedAnnex.payload.na)}`,
+          ],
+          verifyUrl,
+        }),
+      });
+      const json = await res.json();
+      if (json.sent) {
+        setTgStatus({
+          sent: true,
+          message: `Telegramga (@${json.botUsername}) muvaffaqiyatli yuborildi!`,
+        });
+      } else {
+        setTgStatus({
+          sent: false,
+          needsStart: Boolean(json.needsStart),
+          message: json.reason || "Telegramga yuborib bo‘lmadi.",
+        });
+      }
+    } catch {
+      setTgStatus({ sent: false, message: "Server bilan bog‘lanib bo‘lmadi." });
+    } finally {
+      setTgSending(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -467,6 +626,96 @@ function IndeksatsiyaContent() {
             );
           })}
         </div>
+      </div>
+
+      {/* Hybrid AI Contract Scanner & Risk Audit */}
+      <div className="print:hidden rounded-2xl border border-[#2D5BFF]/25 bg-white p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#EEF2FF] text-[#2D5BFF]">
+              <Sparkles className="h-4 w-4" />
+            </span>
+            <div>
+              <h2 className="font-display text-sm sm:text-base font-bold text-[#0F1A38]">
+                AI Shartnoma Skanyer &amp; Risk Auditi
+              </h2>
+              <p className="text-[11px] text-[#64748B]">
+                Shartnoma matnini tashlang — AI maydonlarni to‘ldiradi va himoyasiz bandlarni topadi (hisob-kitob 100% deterministik qoladi)
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setRawContractText(SAMPLE_CONTRACT_TEXT);
+              setAiError(null);
+            }}
+            className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-[11px] font-semibold text-[#2D5BFF] hover:bg-[#EEF2FF]"
+          >
+            Namuna matnni yuklash
+          </button>
+        </div>
+
+        <textarea
+          rows={3}
+          value={rawContractText}
+          onChange={(e) => setRawContractText(e.target.value)}
+          placeholder="Shartnoma matnini bu yerga joylashtiring (masalan: Shartnoma № SH-2025/778, «Orion Build Group» MChJ, STIR 306781234, 850 mln so‘m, 15.11.2025, 65% CNY)..."
+          className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-xs sm:text-sm focus:border-[#2D5BFF] focus:bg-white focus:outline-none"
+        />
+
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            disabled={analyzingAi}
+            onClick={handleAnalyzeContractAi}
+            className="inline-flex items-center gap-2 rounded-xl bg-[#0F1A38] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2D5BFF] disabled:opacity-60"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>{analyzingAi ? "Tahlil qilinmoqda..." : "AI bilan tahlil qilish va formani to‘ldirish"}</span>
+          </button>
+          {aiError && <p className="text-xs font-semibold text-[#E5484D]">{aiError}</p>}
+        </div>
+
+        {aiAuditResult && (
+          <div className="space-y-2.5 pt-2 border-t border-[#F1F5F9]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <span
+                className={`rounded-full px-2.5 py-0.5 font-bold ${
+                  aiAuditResult.mode === "GEMINI_LIVE"
+                    ? "bg-[#ECFDF5] text-[#065F46]"
+                    : "bg-[#EEF2FF] text-[#2D5BFF]"
+                }`}
+              >
+                {aiAuditResult.mode === "GEMINI_LIVE"
+                  ? "Gemini 2.5 Flash — Jonli AI"
+                  : "Deterministik NLP skaner (zaxira rejim)"}
+              </span>
+              {aiAuditResult.note && (
+                <span className="text-[#64748B] truncate max-w-md" title={aiAuditResult.note}>
+                  {aiAuditResult.note}
+                </span>
+              )}
+            </div>
+            <div className="grid gap-2.5 md:grid-cols-3">
+              {aiAuditResult.riskAudit.map((item) => (
+                <div
+                  key={item.title}
+                  className={`rounded-xl border p-3 text-xs ${
+                    item.status === "HIGH"
+                      ? "border-[#FCA5A5] bg-[#FEF2F2]"
+                      : item.status === "MEDIUM"
+                        ? "border-[#FCD34D] bg-[#FFFBEB]"
+                        : "border-[#A7F3D0] bg-[#ECFDF5]"
+                  }`}
+                >
+                  <p className="font-bold text-[#0F1A38]">{item.title}</p>
+                  <p className="mt-1 text-[#334155] leading-snug">{item.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Main Split: Form + Results */}
@@ -830,6 +1079,15 @@ function IndeksatsiyaContent() {
               </Link>
               <button
                 type="button"
+                disabled={tgSending}
+                onClick={handleSendAnnexToTelegram}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#10966B] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#0d7f5a] disabled:opacity-60"
+              >
+                <Send className="h-3.5 w-3.5" />
+                <span>{tgSending ? "Yuborilmoqda..." : "Telegramga yuborish"}</span>
+              </button>
+              <button
+                type="button"
                 onClick={() => window.print()}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F1A38] px-3.5 py-2 text-xs font-semibold text-white"
               >
@@ -838,6 +1096,28 @@ function IndeksatsiyaContent() {
               </button>
             </div>
           </div>
+
+          {tgStatus && (
+            <div
+              className={`print:hidden rounded-xl border px-4 py-2.5 text-xs font-semibold ${
+                tgStatus.sent
+                  ? "border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46]"
+                  : "border-[#FCD34D] bg-[#FFFBEB] text-[#92400E]"
+              }`}
+            >
+              {tgStatus.message}{" "}
+              {tgStatus.needsStart && (
+                <a
+                  href="https://t.me/shartnomaAIbot"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline font-bold"
+                >
+                  @shartnomaAIbot ni ochish →
+                </a>
+              )}
+            </div>
+          )}
 
           <div className="grid gap-4 sm:grid-cols-2 text-sm">
             <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 space-y-1.5">
@@ -895,6 +1175,60 @@ function IndeksatsiyaContent() {
             <p className="text-slate-400 pt-1">
               Istalgan havolaning 1 ta harfi o‘zgartirilsa, /verify portali darhol soxtalashtirishni aniqlaydi.
             </p>
+          </div>
+
+          {/* Grounded AI Negotiation Letter Generator */}
+          <div className="print:hidden rounded-xl border border-[#2D5BFF]/25 bg-[#F8FAFC] p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Sparkles className="h-4 w-4 text-[#2D5BFF]" />
+                <span className="text-sm font-bold text-[#0F1A38]">
+                  Kontragentga rasmiy muzokara xati (faqat tasdiqlangan raqamlar bilan)
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  disabled={letterLoading}
+                  onClick={() => handleGenerateLetter("uz")}
+                  className="rounded-lg bg-[#2D5BFF] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1E47E0] disabled:opacity-60"
+                >
+                  {letterLoading ? "Yozilmoqda..." : "O‘zbek tilida yozish"}
+                </button>
+                <button
+                  type="button"
+                  disabled={letterLoading}
+                  onClick={() => handleGenerateLetter("ru")}
+                  className="rounded-lg border border-[#2D5BFF]/30 bg-white px-3 py-1.5 text-xs font-semibold text-[#2D5BFF] hover:bg-[#EEF2FF] disabled:opacity-60"
+                >
+                  Rus tilida yozish
+                </button>
+              </div>
+            </div>
+
+            {letterResult && (
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-[11px]">
+                  <span className="font-semibold text-[#52607A]">
+                    Rejim:{" "}
+                    {letterResult.mode === "GEMINI_LIVE"
+                      ? "Gemini 2.5 Flash (Jonli AI)"
+                      : "Shablon-deterministik (zaxira)"}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleCopyLetter}
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 font-semibold text-[#0F1A38]"
+                  >
+                    <Copy className="h-3 w-3" />
+                    {copiedLetter ? "Nusxalandi!" : "Xatni nusxalash"}
+                  </button>
+                </div>
+                <pre className="whitespace-pre-wrap rounded-xl border border-[#E2E8F0] bg-white p-4 text-xs sm:text-[13px] leading-relaxed text-[#0F1A38] font-sans">
+                  {letterResult.letter}
+                </pre>
+              </div>
+            )}
           </div>
         </div>
       )}

@@ -73,6 +73,8 @@ export default function TariflarPage() {
   const [contact, setContact] = useState("");
   const [selectedPlan, setSelectedPlan] = useState("Biznes Pro");
   const [submitted, setSubmitted] = useState(false);
+  const [leadLoading, setLeadLoading] = useState(false);
+  const [leadTgNote, setLeadTgNote] = useState<string | null>(null);
 
   // Conservative 3% average margin saved across portfolio per year
   const annualPortfolioUzs = contractCount * avgAmountMln * 1_000_000;
@@ -86,10 +88,35 @@ export default function TariflarPage() {
     setTimeout(() => setCopiedCurl(false), 1800);
   };
 
-  const handleSubmitLead = (e: React.FormEvent) => {
+  const handleSubmitLead = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!company.trim() || !contact.trim()) return;
-    setSubmitted(true);
+    setLeadLoading(true);
+    setLeadTgNote(null);
+    try {
+      const res = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          company: company.trim(),
+          stir: stir.trim(),
+          contact: contact.trim(),
+          plan: selectedPlan,
+        }),
+      });
+      const json = await res.json();
+      setSubmitted(true);
+      if (json.telegramSent) {
+        setLeadTgNote(`Ariza @${json.botUsername} orqali jamoaga darhol yuborildi!`);
+      } else if (json.needsStart) {
+        setLeadTgNote(`Telegramda @${json.botUsername} botiga /start bosilsa, arizalar avtomatik tushadi.`);
+      }
+    } catch {
+      setSubmitted(true);
+      setLeadTgNote("Ariza qabul qilindi.");
+    } finally {
+      setLeadLoading(false);
+    }
   };
 
   return (
@@ -272,11 +299,12 @@ export default function TariflarPage() {
 
         {submitted ? (
           <div className="rounded-xl border border-[#10966B]/30 bg-[#ECFDF5] p-4 text-sm text-[#065F46] space-y-1">
-            <p className="font-bold">✅ Arizangiz qabul qilindi (demo rejim)!</p>
+            <p className="font-bold">✅ Arizangiz qabul qilindi!</p>
             <p className="text-xs">
               Kompaniya: <strong>{company}</strong> · STIR: {stir || "kiritilmagan"} · Tarif:{" "}
               <strong>{selectedPlan}</strong> · Aloqa: <strong>{contact}</strong>
             </p>
+            {leadTgNote && <p className="text-xs font-semibold pt-1">{leadTgNote}</p>}
             <button
               type="button"
               onClick={() => setSubmitted(false)}
@@ -309,10 +337,11 @@ export default function TariflarPage() {
             />
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F1A38] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#2D5BFF]"
+              disabled={leadLoading}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F1A38] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#2D5BFF] disabled:opacity-60"
             >
               <Send className="h-4 w-4" />
-              <span>Pilot ulanishni so‘rash</span>
+              <span>{leadLoading ? "Yuborilmoqda..." : "Pilot ulanishni so‘rash"}</span>
             </button>
           </form>
         )}

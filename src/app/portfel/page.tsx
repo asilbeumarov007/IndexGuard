@@ -8,6 +8,7 @@ import {
   Download,
   Plus,
   RotateCcw,
+  Send,
   Trash2,
 } from "lucide-react";
 import { usePortfolioStore } from "@/store/portfolio-store";
@@ -38,6 +39,8 @@ export default function PortfolioPage() {
 
   const [shockPct, setShockPct] = useState(0);
   const [showAdd, setShowAdd] = useState(false);
+  const [tgSending, setTgSending] = useState(false);
+  const [tgMsg, setTgMsg] = useState<{ sent: boolean; text: string; needsStart?: boolean } | null>(null);
   const [latestRates, setLatestRates] = useState<Record<string, number>>({});
   const [histRates, setHistRates] = useState<Record<string, Record<string, number>>>({});
   const [annualCpi, setAnnualCpi] = useState(9.8);
@@ -190,6 +193,45 @@ export default function PortfolioPage() {
     URL.revokeObjectURL(url);
   };
 
+  const handleSendPortfolioAlert = async () => {
+    setTgSending(true);
+    setTgMsg(null);
+    try {
+      const risky = rows
+        .filter((r) => r.status !== "SAFE")
+        .slice(0, 5)
+        .map(
+          (r) =>
+            `• ${r.counterpartyName} (${r.currency}): ${r.baseMarginPct}% → ${r.realMarginPct.toFixed(1)}% (+${fmtMln(r.deltaUzs)} so‘m)`
+        );
+      const res = await fetch("/api/telegram/alert", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: `Portfel Risk Alert (Shok: +${shockPct}%)`,
+          lines: [
+            `Faol shartnomalar: ${rows.length} ta`,
+            `Jami yo‘qotish xavfi: -${fmtMln(totalLoss)} so‘m`,
+            `Indeksatsiya salohiyati: +${fmtMln(totalDelta)} so‘m`,
+            ...(risky.length > 0 ? ["", "Eng xavfli shartnomalar:", ...risky] : ["✅ Barcha shartnomalar barqaror."]),
+          ],
+        }),
+      });
+      const json = await res.json();
+      setTgMsg({
+        sent: Boolean(json.sent),
+        needsStart: Boolean(json.needsStart),
+        text: json.sent
+          ? `Telegram Alert @${json.botUsername} ga yuborildi!`
+          : json.reason || "Yuborib bo‘lmadi",
+      });
+    } catch {
+      setTgMsg({ sent: false, text: "Tarmoq xatosi" });
+    } finally {
+      setTgSending(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -202,6 +244,15 @@ export default function PortfolioPage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            disabled={tgSending}
+            onClick={handleSendPortfolioAlert}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#10966B] px-3.5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#0d7f5a] disabled:opacity-60"
+          >
+            <Send className="h-4 w-4" />
+            <span>{tgSending ? "Yuborilmoqda..." : "Telegram Alert"}</span>
+          </button>
           <button
             type="button"
             onClick={handleExportCsv}
@@ -222,6 +273,27 @@ export default function PortfolioPage() {
       </div>
 
       {/* Stress-Test Strip */}
+      {tgMsg && (
+        <div
+          className={`rounded-xl border px-4 py-2.5 text-xs font-semibold ${
+            tgMsg.sent
+              ? "border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46]"
+              : "border-[#FCD34D] bg-[#FFFBEB] text-[#92400E]"
+          }`}
+        >
+          {tgMsg.text}{" "}
+          {tgMsg.needsStart && (
+            <a
+              href="https://t.me/shartnomaAIbot"
+              target="_blank"
+              rel="noreferrer"
+              className="underline font-bold"
+            >
+              @shartnomaAIbot ni ochish →
+            </a>
+          )}
+        </div>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E2E8F0] bg-white p-4">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-bold uppercase tracking-wider text-[#64748B] mr-1">
