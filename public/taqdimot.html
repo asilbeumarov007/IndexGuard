@@ -11,6 +11,7 @@
       --light: #F7F9FC;
       --cobalt: #2D5BFF;
       --cobalt-soft: #6E90FF;
+      --cobalt-bg: #EEF2FF;
       --green: #10966B;
       --green-bright: #10B981;
       --red: #E5484D;
@@ -24,122 +25,74 @@
     body {
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       background: var(--navy);
-      height: 100vh;
-      width: 100vw;
-      overflow: hidden;
+      height: 100vh; width: 100vw; overflow: hidden;
     }
     .slide {
-      position: absolute;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 58px 80px 44px;
-      overflow-y: auto;
+      position: absolute; inset: 0; display: none;
+      flex-direction: column; justify-content: space-between;
+      padding: 56px 80px 44px; overflow-y: auto;
     }
     .slide.active { display: flex; }
     .slide.dark { background: var(--navy); color: #fff; }
     .slide.light { background: var(--light); color: var(--navy); }
     .eyebrow {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--cobalt-soft);
-      margin-bottom: 18px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--cobalt-soft); margin-bottom: 16px;
     }
     .slide.light .eyebrow { color: var(--cobalt); }
-    .hero {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      align-items: center;
-      gap: 40px;
-      margin: auto 0;
-    }
-    .brand {
-      font-size: clamp(3rem, 6.2vw, 5.4rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1;
-      margin-bottom: 24px;
-    }
-    h1 { font-size: clamp(2rem, 3.6vw, 3.2rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
-    h2 { font-size: clamp(1.8rem, 3.2vw, 2.9rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
-    .sub-hero { font-size: clamp(1.4rem, 2.2vw, 2.1rem); font-weight: 700; line-height: 1.25; }
+    .hero { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: 40px; margin: auto 0; }
+    .brand { font-size: clamp(3rem, 6.2vw, 5.4rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1; margin-bottom: 22px; }
+    h1 { font-size: clamp(2rem, 3.6vw, 3.1rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.75rem, 3.1vw, 2.75rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+    .sub-hero { font-size: clamp(1.35rem, 2.2vw, 2.05rem); font-weight: 700; line-height: 1.25; }
     .blue { color: var(--cobalt); }
     .slide.dark .blue { color: var(--cobalt-soft); }
     .red { color: var(--red); }
     .green { color: var(--green-bright); }
-    .caption { color: var(--muted-dark); font-size: 1rem; margin-top: 18px; }
+    .caption { color: var(--muted-dark); font-size: 1rem; margin-top: 16px; }
     .slide.light .caption { color: var(--muted-light); }
     .venn-hero { position: relative; width: 390px; height: 360px; margin: 0 auto; }
-    .v-c {
-      position: absolute;
-      width: 225px; height: 225px;
-      border-radius: 50%;
-    }
-    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 30px; }
-    .cards-2 { display: grid; grid-template-columns: 1fr auto 1fr; gap: 22px; align-items: center; margin-top: 28px; }
-    .info-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; margin-top: 22px; }
-    .dcard {
-      background: var(--navy-card);
-      border-radius: 18px;
-      padding: 32px;
-    }
-    .dcard .big { font-size: clamp(2.4rem, 4vw, 3.8rem); font-weight: 800; line-height: 1.05; }
-    .dcard .lbl { color: var(--muted-dark); font-size: 1rem; margin-top: 12px; line-height: 1.4; }
-    .pills { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; color: var(--muted-dark); font-size: 1rem; }
-    .pill {
-      border: 1.5px solid var(--cobalt);
-      background: var(--navy-card);
-      color: #fff;
-      padding: 9px 20px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-    }
-    .gap-card {
-      border-radius: 18px;
-      padding: 34px 30px;
-    }
+    .v-c { position: absolute; width: 225px; height: 225px; border-radius: 50%; }
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 26px; }
+    .cards-2 { display: grid; grid-template-columns: 1fr auto 1fr; gap: 22px; align-items: center; margin-top: 26px; }
+    .info-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 20px; }
+    .dcard { background: var(--navy-card); border-radius: 18px; padding: 28px; }
+    .dcard .big { font-size: clamp(2.2rem, 3.8vw, 3.6rem); font-weight: 800; line-height: 1.05; }
+    .dcard .lbl { color: var(--muted-dark); font-size: 0.96rem; margin-top: 12px; line-height: 1.45; }
+    .tag { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+    .gap-card { border-radius: 18px; padding: 34px 28px; }
     .gap-card.c-blue { background: var(--cobalt); color: #fff; }
     .gap-card.c-red { background: var(--red-bg); border: 2px solid #E57377; color: var(--navy); }
     .gap-card.c-green { background: var(--green); color: #fff; }
-    .gap-card h3 { font-size: 1.7rem; font-weight: 800; margin-bottom: 8px; }
-    .gap-card p { font-size: 1rem; opacity: 0.9; }
-    .flow-4 { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 14px; align-items: center; margin-top: 34px; }
-    .step {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px 22px;
-      min-height: 170px;
-      display: flex; flex-direction: column; justify-content: center;
-    }
+    .gap-card h3 { font-size: 1.65rem; font-weight: 800; margin-bottom: 8px; }
+    .gap-card p { font-size: 1rem; opacity: 0.92; }
+    .step-3 { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 14px; align-items: stretch; margin-top: 28px; }
+    .step { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 28px 24px; }
     .step.final { background: var(--cobalt); color: #fff; border: 0; }
-    .step .n { font-size: 1.5rem; font-weight: 800; color: var(--cobalt); margin-bottom: 8px; }
+    .step .n { font-size: 1.8rem; font-weight: 800; color: var(--cobalt); margin-bottom: 8px; }
     .step.final .n { color: #fff; }
-    .step h4 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
-    .step p { font-size: 0.88rem; color: var(--muted-light); line-height: 1.35; }
+    .step h4 { font-size: 1.25rem; font-weight: 800; margin-bottom: 10px; }
+    .step p { font-size: 0.92rem; color: var(--muted-light); line-height: 1.45; }
     .step.final p { color: #DBE6FF; }
-    .arr { color: var(--cobalt); font-size: 1.5rem; font-weight: 800; }
+    .arr { display: flex; align-items: center; color: var(--cobalt); font-size: 1.8rem; font-weight: 800; }
     .slide.dark .arr { color: var(--cobalt-soft); font-size: 2.2rem; }
+    .bonus-strip { margin-top: 24px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 24px; font-size: 0.94rem; }
+    .no-pay { background: var(--red-bg); border: 1.5px solid #E57377; border-radius: 14px; padding: 14px 20px; font-size: 0.94rem; margin-top: 18px; }
+    .pay-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+    .pay-card.hi { background: var(--cobalt-bg); border: 2px solid var(--cobalt); }
+    .pay-card h3 { font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+    .pay-card p { font-size: 0.9rem; color: var(--muted-light); line-height: 1.42; }
+    .price-pill { display: inline-block; align-self: flex-start; padding: 6px 14px; border-radius: 999px; color: #fff; font-size: 0.8rem; font-weight: 800; }
     .venn-grid { display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 50px; align-items: center; margin-top: 16px; }
     .venn-sm { position: relative; width: 340px; height: 325px; margin: 0 auto; }
     .venn-sm .v-c { width: 195px; height: 195px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; color: var(--navy); }
     .legend { display: grid; gap: 22px; }
     .leg-item { display: flex; gap: 16px; align-items: flex-start; }
     .dot { width: 16px; height: 16px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
-    .leg-item h4 { font-size: 1.25rem; font-weight: 800; }
-    .leg-item p { font-size: 0.95rem; color: var(--muted-light); margin-top: 2px; }
-    .eq-bar {
-      background: var(--cobalt); color: #fff; border-radius: 16px;
-      padding: 18px 24px; font-size: 1.18rem; font-weight: 800; margin-top: 10px;
-    }
-    .foot {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
-      padding-top: 16px;
-    }
+    .leg-item h4 { font-size: 1.2rem; font-weight: 800; }
+    .leg-item p { font-size: 0.94rem; color: var(--muted-light); margin-top: 2px; }
+    .eq-bar { background: var(--cobalt); color: #fff; border-radius: 14px; padding: 16px 22px; font-size: 1.12rem; font-weight: 800; }
+    .foot { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; padding-top: 14px; }
     .foot .fl { color: var(--cobalt-soft); }
     .slide.light .foot .fl { color: var(--cobalt); }
     .foot .fr { color: var(--muted-dark); }
@@ -147,7 +100,7 @@
     .nav {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
       display: flex; gap: 8px; align-items: center; z-index: 50;
-      background: rgba(15, 26, 56, 0.85); border: 1px solid #283E7A;
+      background: rgba(15, 26, 56, 0.88); border: 1px solid #283E7A;
       padding: 6px 12px; border-radius: 999px; backdrop-filter: blur(8px);
     }
     .nav button, .nav a {
@@ -155,11 +108,10 @@
       padding: 5px 11px; border-radius: 999px; font-size: 12px;
       font-weight: 700; cursor: pointer; text-decoration: none;
     }
-    .nav button:hover { background: var(--navy-card); }
     .nav a.demo { background: var(--cobalt); }
     @media (max-width: 900px) {
-      .slide { padding: 30px 22px 72px; }
-      .hero, .cards-3, .cards-2, .info-2, .flow-4, .venn-grid { grid-template-columns: 1fr; }
+      .slide { padding: 28px 20px 76px; }
+      .hero, .cards-3, .cards-2, .info-2, .step-3, .venn-grid { grid-template-columns: 1fr; }
       .arr { display: none; }
       .venn-hero, .venn-sm { transform: scale(0.8); }
     }
@@ -184,48 +136,53 @@
     <div></div>
   </section>
 
-  <!-- 2: Problem -->
+  <!-- 2: Real Problem -->
   <section class="slide dark">
     <div style="margin:auto 0;">
-      <div class="eyebrow">01 · Muammo</div>
-      <h2>Tasavvur qiling.</h2>
+      <div class="eyebrow">01 · Haqiqiy B2B Muammo</div>
+      <h2>Bu o‘ylab topilgan muammo emas.</h2>
       <div class="cards-3">
-        <div class="dcard"><div class="big">1 mlrd</div><div class="lbl">so‘mlik B2B shartnoma<br/>(to‘lov faqat so‘mda)</div></div>
-        <div class="dcard"><div class="big">60%</div><div class="lbl">tannarx CNY / USD da<br/>(importga bog‘langan)</div></div>
-        <div class="dcard"><div class="big">0 ta</div><div class="lbl">kontragent ishonadigan<br/>rasmiy indeksatsiya hujjati</div></div>
+        <div class="dcard" style="border:1.5px solid var(--cobalt-soft)">
+          <div class="tag" style="color:var(--cobalt-soft)">01 · Qonuniy fakt</div>
+          <h3 style="font-size:1.55rem">Faqat so‘mda (UZS) to‘lanadi</h3>
+          <div class="lbl">O‘zbekiston ichida rezidentlar o‘rtasidagi barcha B2B shartnomalar qonunan so‘mda tuziladi.</div>
+        </div>
+        <div class="dcard" style="border:1.5px solid var(--amber)">
+          <div class="tag" style="color:var(--amber)">02 · Iqtisodiy fakt</div>
+          <h3 style="font-size:1.55rem">Tannarx CNY / USD va 9.8% INI da</h3>
+          <div class="lbl">Qurilish, uskuna, tibbiy va xomashyo importchilari 6–18 oylik so‘mdagi shartnomada foydasini yo‘qotadi.</div>
+        </div>
+        <div class="dcard" style="border:1.5px solid var(--red)">
+          <div class="tag" style="color:var(--red)">03 · Janjal nuqtasi</div>
+          <h3 style="font-size:1.55rem">“Excel’da o‘zing yozib kelgansan”</h3>
+          <div class="lbl">Yetkazib beruvchi narxni oshirishni so‘raganda, xaridor dalilga ishonmasdan rad etadi.</div>
+        </div>
       </div>
-      <div class="pills">
-        <span>Odatda:</span>
-        <span class="pill">Excel</span>
-        <span class="pill">Telegram</span>
-        <span class="pill">Og‘zaki</span>
-        <span class="pill">AI Chat</span>
-      </div>
-      <h2 style="margin-top:34px;">Hisob — juda ko‘p. <span class="red">Ishonch — yo‘q.</span></h2>
+      <h2 style="margin-top:34px; font-size:clamp(1.5rem, 2.5vw, 2.2rem);">Muammo formulada emas. <span class="red">Muammo — ishonch va isbot yo‘qligida.</span></h2>
     </div>
-    <div class="foot"><span class="fl">INDEXGUARD</span><span class="fr">2</span></div>
+    <div class="foot"><span class="fl">INDEXGUARD</span><span class="fr">2 / 8</span></div>
   </section>
 
   <!-- 3: Gap -->
   <section class="slide light">
     <div style="margin:auto 0;">
-      <div class="eyebrow">01 · Muammo</div>
-      <p style="font-size:1.65rem; color:var(--muted-light); margin-bottom:6px;">Muammo AI yo‘qligida emas.</p>
+      <div class="eyebrow">01 · Nega oddiy AI emas?</div>
+      <p style="font-size:1.6rem; color:var(--muted-light); margin-bottom:6px;">Muammo AI yo‘qligida emas.</p>
       <h2>AI javobini <span class="blue">isbotlab</span> bo‘lmasligida.</h2>
       <div class="cards-3">
         <div class="gap-card c-blue"><h3>ChatGPT / AI</h3><p>Matn yozadi, tahrirlanadi</p></div>
-        <div class="gap-card c-red"><h3>Bo‘shliq</h3><p>Kontragent ishonmaydi</p></div>
+        <div class="gap-card c-red"><h3>Bo‘shliq</h3><p>Xaridor ishonmaydi</p></div>
         <div class="gap-card c-green"><h3>IndexGuard</h3><p>cbu.uz + HMAC-SHA256</p></div>
       </div>
-      <p style="font-size:1.35rem; font-weight:800; margin-top:36px;">Kontragent so‘zga emas — kriptografik tasdiqlangan raqamga ishonadi.</p>
+      <p style="font-size:1.3rem; font-weight:800; margin-top:34px;">Xaridor so‘zga emas — inson aralasha olmaydigan kriptografik raqamga ishonadi.</p>
     </div>
-    <div class="foot"><span class="fl">INDEXGUARD</span><span class="fr">3</span></div>
+    <div class="foot"><span class="fl">INDEXGUARD</span><span class="fr">3 / 8</span></div>
   </section>
 
   <!-- 4: Math Shock -->
   <section class="slide dark">
     <div style="margin:auto 0;">
-      <div class="eyebrow">02 · Yechim · Jonli Hisob</div>
+      <div class="eyebrow">02 · Jonli Hisob</div>
       <h2>Valyuta va INI o‘sdi — marja yarmiga qisqardi.</h2>
       <div class="cards-2">
         <div class="dcard"><div class="big green">+180 mln</div><div class="lbl">Boshlang‘ich foyda · 18% marja</div></div>
@@ -233,34 +190,46 @@
         <div class="dcard"><div class="big red">+72 mln</div><div class="lbl">Real qolgan foyda · cbu.uz + stat.uz</div></div>
       </div>
       <div class="info-2">
-        <div class="dcard" style="padding:24px 30px;"><div class="lbl" style="margin:0 0 6px">Rasmiy valyuta manbasi</div><strong style="font-size:1.4rem;">cbu.uz Arxiv → Jonli API</strong></div>
-        <div class="dcard" style="padding:24px 30px;"><div class="lbl" style="margin:0 0 6px">Rasmiy inflyatsiya indeksi</div><strong style="font-size:1.4rem;">siat.stat.uz yillik INI: 9.8%</strong></div>
+        <div class="dcard" style="padding:22px 28px;"><div class="lbl" style="margin:0 0 6px">Rasmiy valyuta manbasi</div><strong style="font-size:1.35rem;">cbu.uz Arxiv → Jonli API</strong></div>
+        <div class="dcard" style="padding:22px 28px;"><div class="lbl" style="margin:0 0 6px">Rasmiy inflyatsiya indeksi</div><strong style="font-size:1.35rem;">siat.stat.uz yillik INI: 9.8%</strong></div>
       </div>
-      <p class="caption" style="font-size:0.85rem;">1 mlrd so‘mlik shartnoma misoli (60% CNY / 40% UZS). Aniq kurslar jonli API’dan olinadi.</p>
+      <p class="caption" style="font-size:0.85rem;">1 mlrd so‘mlik import shartnomasi misoli (60% CNY / 40% UZS). Barcha kurslar jonli API’dan olinadi.</p>
     </div>
-    <div class="foot"><span class="fl">INDEXGUARD</span><span class="fr">4</span></div>
+    <div class="foot"><span class="fl">INDEXGUARD</span><span class="fr">4 / 8</span></div>
   </section>
 
-  <!-- 5: 4-Step Flow -->
+  <!-- 5: Exact 3-Step Solution -->
   <section class="slide light">
     <div style="margin:auto 0;">
-      <div class="eyebrow">02 · Yechim</div>
-      <h1>Ochiq ma’lumotdan — <span class="blue">isbotga.</span><br />Isbotdan — <span class="blue">kelishuvga.</span></h1>
-      <p class="caption">IndexGuard UZ — B2B shartnomalar uchun verifikatsiya qalqoni.</p>
-      <div class="flow-4">
-        <div class="step"><div class="n">1</div><h4>Shartnoma</h4><p>Summa, sana, marja kiritiladi</p></div>
+      <div class="eyebrow">02 · Bizning aniq yechimimiz</div>
+      <h2>Inson aralasha olmaydigan <span class="blue">3 ta qadam.</span></h2>
+      <div class="step-3">
+        <div class="step">
+          <div class="n">1</div>
+          <h4>Server avtomatik oladi</h4>
+          <p>Shartnoma sanasidagi <strong>cbu.uz arxiv kursi</strong> (<code>/json/all/YYYY-MM-DD/</code>), bugungi jonli kurs va <strong>stat.uz INI</strong>.</p>
+        </div>
         <div class="arr">→</div>
-        <div class="step"><div class="n">2</div><h4>cbu.uz + stat.uz</h4><p>Arxiv va jonli kurs avtomatik olinadi</p></div>
+        <div class="step">
+          <div class="n">2</div>
+          <h4>Deterministik hisob</h4>
+          <p>Hech qanday AI taxminisiz, boshlang‘ich marjani tiklovchi aniq yangi narxni formula bilan chiqaradi.</p>
+        </div>
         <div class="arr">→</div>
-        <div class="step"><div class="n">3</div><h4>HMAC-SHA256</h4><p>Natija kriptografik imzolanadi</p></div>
-        <div class="arr">→</div>
-        <div class="step final"><div class="n">4</div><h4>/verify</h4><p>1 harf o‘zgarsa soxtalik fosh!</p></div>
+        <div class="step final">
+          <div class="n">3</div>
+          <h4>HMAC-SHA256 + /verify</h4>
+          <p>Kriptografik imzoli Qo‘shimcha kelishuv. Xaridor 1 ta harf ham o‘zgarmaganini mustaqil tekshiradi.</p>
+        </div>
+      </div>
+      <div class="bonus-strip">
+        <strong style="color:var(--cobalt)">Qo‘shimcha B2B vositalar:</strong> &nbsp; Portfel stress-test &amp; CFO CSV &nbsp;·&nbsp; AI skaner &amp; 4.3-yuridik band &nbsp;·&nbsp; <strong>@shartnomaAIbot</strong> Telegram alertlari
       </div>
     </div>
-    <div class="foot"><span class="fl">INDEXGUARD</span><span class="fr">5</span></div>
+    <div class="foot"><span class="fl">INDEXGUARD</span><span class="fr">5 / 8</span></div>
   </section>
 
-  <!-- 6: 3-Element Venn -->
+  <!-- 6: Venn -->
   <section class="slide light">
     <div style="margin:auto 0;">
       <div class="eyebrow">03 · Arxitektura</div>
@@ -280,28 +249,63 @@
         </div>
       </div>
     </div>
-    <div class="foot"><span class="fl">INDEXGUARD</span><span class="fr">6</span></div>
+    <div class="foot"><span class="fl">INDEXGUARD</span><span class="fr">6 / 8</span></div>
   </section>
 
-  <!-- 7: Vision / Closing -->
+  <!-- 7: Who Pays (Realism) -->
+  <section class="slide light">
+    <div style="margin:auto 0;">
+      <div class="eyebrow">04 · Kim va nima uchun pul to‘laydi?</div>
+      <h2>Realizm — ertak emas.</h2>
+      <div class="no-pay">
+        <strong style="color:var(--red)">PUL TO‘LAMAYDI:</strong> &nbsp; Yiliga 1–2 ta shartnoma tuzadigan kichik tadbirkor — ular <strong>Start (0 so‘m)</strong> da bepul hisoblaydi.
+      </div>
+      <div class="cards-3" style="margin-top:22px;">
+        <div class="pay-card hi">
+          <div class="tag" style="color:var(--cobalt); margin:0;">01 · Asosiy mijoz</div>
+          <h3>Importchi va distribyutor MChJ’lar</h3>
+          <span class="price-pill" style="background:var(--cobalt)">290 000 so‘m / oy</span>
+          <p>Har oyda 20–200 ta shartnoma. Bitta 1 mlrd’lik shartnomada 80–120 mln qutqaradi — obuna o‘zini 30x oqlaydi.</p>
+        </div>
+        <div class="pay-card">
+          <div class="tag" style="color:var(--green); margin:0;">02 · B2B2B kanal</div>
+          <h3>Buxgalteriya autsorsing va yuridik firmalar</h3>
+          <span class="price-pill" style="background:var(--green)">290 000 so‘m / oy</span>
+          <p>Bir vaqtda 30–100 ta korxonaga tayyor asoslangan dalolatnoma va CFO CSV hisobot chiqarib beradi.</p>
+        </div>
+        <div class="pay-card">
+          <div class="tag" style="color:var(--navy); margin:0;">03 · Enterprise API</div>
+          <h3>EDO / 1C integratorlar (Didox, Faktura.uz, 1C)</h3>
+          <span class="price-pill" style="background:var(--navy)">790 000 so‘m / oy</span>
+          <p>O‘z tizimiga “Avto-indeksatsiya dalolatnomasi” tugmasini REST API orqali ulash uchun.</p>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span class="fl">INDEXGUARD</span><span class="fr">7 / 8</span></div>
+  </section>
+
+  <!-- 8: Vision / Closing -->
   <section class="slide dark">
     <div style="margin:auto 0;">
       <div class="eyebrow">Vision · Jonli Demo</div>
       <h1>Narxni oshirishdan oldin — <span class="blue">isbotlang.</span></h1>
       <p class="caption">O‘zbekiston B2B shartnomalari uchun ochiq ma’lumotlarga tayangan ishonch standarti.</p>
-      <div class="cards-3" style="margin-top:36px;">
-        <div class="dcard"><div class="lbl" style="margin:0 0 8px">Excel’da</div><div class="big" style="font-size:1.9rem;">Taxmin qilasiz</div></div>
-        <div class="dcard"><div class="lbl" style="margin:0 0 8px">AI’dan</div><div class="big" style="font-size:1.9rem;">So‘raysiz</div></div>
-        <div class="dcard" style="background:var(--cobalt)"><div class="lbl" style="margin:0 0 8px; color:#DBE6FF">IndexGuard’da</div><div class="big" style="font-size:2.1rem;">Isbotlaysiz</div></div>
+      <div class="cards-3" style="margin-top:34px;">
+        <div class="dcard"><div class="lbl" style="margin:0 0 8px">Excel’da</div><div class="big" style="font-size:1.85rem;">Taxmin qilasiz</div></div>
+        <div class="dcard"><div class="lbl" style="margin:0 0 8px">AI’dan</div><div class="big" style="font-size:1.85rem;">So‘raysiz</div></div>
+        <div class="dcard" style="background:var(--cobalt)"><div class="lbl" style="margin:0 0 8px; color:#DBE6FF">IndexGuard’da</div><div class="big" style="font-size:2.05rem;">Isbotlaysiz</div></div>
       </div>
-      <p class="caption" style="margin-top:36px;">E’tiboringiz uchun rahmat! &nbsp;·&nbsp; <a href="/indeksatsiya" style="color:var(--cobalt-soft); font-weight:700; text-decoration:none;">Jonli demoni ochish →</a></p>
+      <p class="caption" style="margin-top:34px;">
+        <a href="https://index-guard-delta.vercel.app" style="color:var(--cobalt-soft); font-weight:700; text-decoration:none;">https://index-guard-delta.vercel.app</a>
+        &nbsp;·&nbsp; Telegram bot: <a href="https://t.me/shartnomaAIbot" style="color:var(--green-bright); font-weight:700; text-decoration:none;">@shartnomaAIbot</a>
+      </p>
     </div>
-    <div class="foot"><span class="fl">INDEXGUARD</span><span class="fr">7</span></div>
+    <div class="foot"><span class="fl">INDEXGUARD</span><span class="fr">8 / 8</span></div>
   </section>
 
   <div class="nav">
     <button id="prev">←</button>
-    <span id="ctr" style="color:#fff; font-size:12px; font-weight:700; min-width:36px; text-align:center;">1 / 7</span>
+    <span id="ctr" style="color:#fff; font-size:12px; font-weight:700; min-width:44px; text-align:center;">1 / 8</span>
     <button id="next">→</button>
     <button id="fs" title="Fullscreen">⛶</button>
     <a class="demo" href="/indeksatsiya">Demo</a>
