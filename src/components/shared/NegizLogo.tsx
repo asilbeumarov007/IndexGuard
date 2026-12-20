@@ -21,27 +21,26 @@ export function NegizLogo({
           width="32"
           height="32"
           rx="8"
-          fill={light ? "#DCF5E8" : "#103D32"}
+          fill={light ? "#2D5BFF" : "#0F1A38"}
         />
         <path
-          d="M8 22L16 9L24 22H19.8L16 15.6L12.2 22H8Z"
-          fill={light ? "#103D32" : "#DCF5E8"}
+          d="M16 6.5L24.5 10V15.5C24.5 20.6 20.9 24.7 16 26.2C11.1 24.7 7.5 20.6 7.5 15.5V10L16 6.5Z"
+          fill={light ? "#FFFFFF" : "#2D5BFF"}
         />
-        <rect
-          x="13.5"
-          y="20.5"
-          width="5"
-          height="3.2"
-          rx="1"
-          fill={light ? "#15805D" : "#FFFFFF"}
+        <path
+          d="M12.5 16.2L15 18.7L20 13.5"
+          stroke={light ? "#0F1A38" : "#FFFFFF"}
+          strokeWidth="2.3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
       </svg>
       <span
         className={`font-display font-bold tracking-tight ${
           size === "sm" ? "text-base" : "text-lg"
-        } ${light ? "text-white" : "text-[#103D32]"}`}
+        } ${light ? "text-white" : "text-[#0F1A38]"}`}
       >
-        NEGIZ
+        IndexGuard
       </span>
     </span>
   );

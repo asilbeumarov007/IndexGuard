@@ -134,32 +134,39 @@ export default function HomePage() {
             <div className="md:col-span-7">
               <div className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-2.5 py-1 text-xs font-medium text-[#DCF5E8]">
                 <Flame className="h-3.5 w-3.5" />
-                <span>Kunning biznes vaziyati</span>
+                <span>IndexGuard UZ · Open Data Challenge 2026</span>
               </div>
 
               <h2 className="mt-4 font-display text-2xl font-bold leading-[1.2] tracking-[-0.02em] sm:text-[29px]">
-                Siz biznes asoschisi bo‘lganingizda qanday qaror qabul qilardingiz?
+                Shartnomangizni shunchaki tuzmang. Himoyalang.
               </h2>
 
               <p className="mt-3 max-w-[46ch] text-sm leading-relaxed text-[#DCF5E8]/82">
-                Real tadbirkorlar tajribasi asosida ishlab chiqarish, jamoa,
-                narxlash va hudud tanlash qarorlarini pul yo‘qotmasdan mashq qiling.
+                Jonli <strong>cbu.uz</strong> arxiv/joriy valyuta kurslari va{" "}
+                <strong>siat.stat.uz</strong> INI (9.8%) orqali marjani himoyalang
+                hamda HMAC-SHA256 imzoli dalolatnoma yarating.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link
-                  href="/practice/safia-founder"
+                  href="/indeksatsiya"
                   className="inline-flex items-center gap-2 rounded-xl bg-[#DCF5E8] px-5 py-2.5 text-sm font-semibold text-[#0F392F] transition hover:bg-white"
                 >
-                  <span>{simDone > 0 ? "Simulyatorni davom ettirish" : "Qaror qabul qilish"}</span>
+                  <span>IndexGuard Qalqonni ochish</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  href="/cases/safia"
+                  href="/verify"
                   className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/5 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/12"
                 >
-                  <span>Keysni o‘rganish</span>
+                  <span>Hujjat tekshirish (/verify)</span>
                 </Link>
+                <a
+                  href="/taqdimot.html"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/5 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/12"
+                >
+                  <span>Taqdimot</span>
+                </a>
               </div>
             </div>
 

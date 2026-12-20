@@ -1,8 +1,8 @@
-# NEGIZ — Interaktiv biznes ta’lim platformasi
+# IndexGuard UZ — B2B Shartnoma Indeksatsiya va Verifikatsiya Qalqoni
 
-**Boshqalarning tajribasi. Sizning qarorlaringiz. Haqiqiy bilim.**
+**Jonli cbu.uz kursi. Rasmiy stat.uz INI. Kriptografik isbot.**
 
-NEGIZ — O‘zbekistondagi yangi boshlayotgan va rivojlanayotgan tadbirkorlar uchun real biznes tajribalari, ochiq ma’lumotlar tahlili va interaktiv qaror qabul qilish mashqlarini birlashtiruvchi ta’lim platformasi.
+IndexGuard UZ — O‘zbekistondagi B2B shartnomalar marjasini rasmiy **Markaziy Bank (`cbu.uz`)** arxiv/jonli valyuta kurslari va **Statistika agentligi (`siat.stat.uz`)** inflyatsiya indeksi (INI 9.8%) orqali himoyalovchi hamda **HMAC-SHA256 imzoli, `/verify` havolali** rasmiy dalolatnoma yaratuvchi platforma.
 
 ## Ishga tushirish
 

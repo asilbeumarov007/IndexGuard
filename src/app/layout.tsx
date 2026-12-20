@@ -18,9 +18,9 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "NEGIZ — Interaktiv biznes ta’lim platformasi",
+  title: "IndexGuard — B2B Shartnoma Indeksatsiya va Verifikatsiya Qalqoni",
   description:
-    "Boshqalarning tajribasi. Sizning qarorlaringiz. Haqiqiy bilim. O‘zbekistondagi tadbirkorlar uchun real keyslar, ochiq ma’lumotlar va qaror qabul qilish simulyatori.",
+    "Jonli cbu.uz arxiv/joriy kurslari va siat.stat.uz inflyatsiya indeksi asosida B2B shartnomalar marjasini himoyalovchi hamda HMAC-SHA256 imzoli dalolatnoma yaratuvchi platforma.",
 };
 
 export default function RootLayout({
